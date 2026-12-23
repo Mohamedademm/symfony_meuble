@@ -1,0 +1,11 @@
+{# Paramètre : m (Meuble) #}
+<div class="col-sm-6 col-lg-4">
+    <div class="card h-100">
+        {% include '_partials/image.html.twig' with {meuble: m, class: 'card-img-top meuble-img'} %}
+        <div class="card-body">
+            <h2 class="h5 card-title mb-1"><a class="stretched-link text-decoration-none text-dark" href="{{ path('meuble_show', {id: m.id}) }}">{{ m.nomM }}</a></h2>
+            <span class="badge text-bg-info">{{ m.category.nomCategory }}</span>
+            <p class="fw-bold fs-5 mt-2 mb-0">{{ m.prix|number_format(2, ',', ' ') }} DT</p>
+        </div>
+    </div>
+</div>

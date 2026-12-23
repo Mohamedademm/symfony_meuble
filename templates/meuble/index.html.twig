@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+{% block title %}Meubles{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <h1>Meubles</h1>
+    {% if is_granted('ROLE_ADMIN') %}<a class="btn btn-primary" href="{{ path('meuble_new') }}">+ Ajouter un meuble</a>{% endif %}
+</div>
+
+<form class="row g-2 mb-4" method="get" role="search">
+    <div class="col-md-4"><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Rechercher un nom…" aria-label="Rechercher"></div>
+    <div class="col-md-3">
+        <select name="category" class="form-select" aria-label="Catégorie">
+            <option value="">Toutes les catégories</option>
+            {% for c in categories %}<option value="{{ c.id }}" {{ selected and selected.id == c.id ? 'selected' }}>{{ c.nomCategory }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="sort" class="form-select" aria-label="Tri">
+            {% for key, label in {nom: 'Nom (A-Z)', prix_asc: 'Prix croissant', prix_desc: 'Prix décroissant', recent: 'Plus récents'} %}
+                <option value="{{ key }}" {{ sort == key ? 'selected' }}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2 d-grid"><button class="btn btn-info">Filtrer</button></div>
+</form>
+
+<p class="text-muted">{{ result.total }} résultat{{ result.total > 1 ? 's' : '' }}</p>
+<div class="row g-3">
+    {% for m in result.items %}
+        {% include '_partials/meuble_card.html.twig' %}
+    {% else %}
+        <p class="text-muted">Aucun meuble ne correspond.</p>
+    {% endfor %}
+</div>
+
+{% if result.pages > 1 %}
+<nav class="mt-4" aria-label="Pagination"><ul class="pagination justify-content-center">
+    {% for p in 1..result.pages %}
+        <li class="page-item {{ p == result.page ? 'active' }}">
+            <a class="page-link" href="{{ path('meuble_index', {q: q, category: selected ? selected.id : null, sort: sort, page: p}) }}">{{ p }}</a>
+        </li>
+    {% endfor %}
+</ul></nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+# Projet 8 — Meubles / Category (Symfony 7.4)
+
+Polytech Sousse. Cahier des charges et plan : `docs/`.
+
+## Installation
+```
+composer install
+docker run -d --name meubles-db -e POSTGRES_USER=app -e POSTGRES_PASSWORD=meubles_dev -p 127.0.0.1:5436:5432 postgres:16-alpine
+```
+Créer `.env.local` : `DATABASE_URL="postgresql://app:meubles_dev@127.0.0.1:5436/ProjectDB?serverVersion=16&charset=utf8"`
+```
+php bin/console doctrine:database:create
+php bin/console doctrine:migrations:migrate
+php bin/console doctrine:fixtures:load
+php -S 127.0.0.1:8000 -t public
+```
+Compte admin de démonstration (fictif, local) : `admin@meubles.test` / `admin123`.
+
+## Tests
+Copier `.env.local` vers `.env.test.local`, puis :
+`php bin/console doctrine:database:create --env=test`, `doctrine:migrations:migrate --env=test`, `php bin/phpunit`.
+
+`make:crud` n'est pas utilisé : contrôleurs, formulaires et vues écrits à la main.
