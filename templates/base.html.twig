@@ -6,17 +6,17 @@
 </head>
 <body class="flex min-h-screen flex-col">
 <header class="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3" aria-label="Navigation principale">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3" aria-label="Navigation principale">
         <a href="{{ path('app_home') }}" class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
             <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand text-brand-ink" aria-hidden="true">🛋️</span>
             <span>Maison<span class="text-brand">Bois</span></span>
         </a>
-        <div class="flex flex-wrap items-center justify-end gap-1.5">
+        <div class="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:justify-end">
             <a class="nav-link {{ app.current_route starts with 'category_' ? 'nav-link-active' }}" href="{{ path('category_index') }}">Gestion Catégories</a>
             <a class="nav-link {{ app.current_route starts with 'meuble_' ? 'nav-link-active' }}" href="{{ path('meuble_index') }}">Gestion Meubles</a>
             {% if is_granted('ROLE_ADMIN') %}
                 <a class="btn-accent" href="{{ path('admin_dashboard') }}">Dashboard</a>
-                <a class="btn-ghost" href="{{ path('app_logout') }}">Déconnexion</a>
+                <a class="btn-ghost" href="{{ logout_path() }}">Déconnexion</a>
             {% else %}
                 <a class="btn-primary" href="{{ path('app_login') }}">Connexion</a>
             {% endif %}

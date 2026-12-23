@@ -24,3 +24,6 @@ Copier `.env.local` vers `.env.test.local`, puis :
 
 ## Design (Tailwind CSS, mode clair/sombre)
 `npm install` puis `npm run build` (le CSS compilé `public/build/app.css` est versionné ; `npm run watch` en développement). Palette : variables CSS dans `assets/app.css`, bascule clair/sombre mémorisée (`localStorage`), préférence système par défaut.
+
+## Variables d'environnement
+Dans `.env.local` : `DATABASE_URL` et `APP_SECRET` (valeur aléatoire : `php -r "echo bin2hex(random_bytes(16));"`). Ne jamais versionner `.env.local`.

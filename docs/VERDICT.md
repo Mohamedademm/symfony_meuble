@@ -10,3 +10,8 @@
 - Prouvé : 12 tests verts (6 + 6 nouveaux : anonyme redirigé, simple utilisateur 403, dashboard, CRUD catégories, refus de supprimer une catégorie non vide, CRUD meubles avec CSRF) ; connexion `admin@gmail.com` → `/admin` vue dans le navigateur ; modes clair et sombre vus (accueil, dashboard, liste admin, formulaire).
 - Non vérifié : rendu mobile, contrastes mesurés par outil (palette choisie pour AA, non mesurée), suppression/édition cliquées à la main dans le navigateur (couvertes par tests).
 - Risque : `admin123` est faible ; ne pas déployer tel quel.
+
+## Mise à jour v3 (23/12/2026) — mobile, contrastes, sécurité
+- Prouvé : rendu mobile 375 px (liste publique et liste admin) sans débordement horizontal (scrollWidth = clientWidth) ; en-tête public corrigé (retour à la ligne propre). Contrastes WCAG calculés : tous les couples texte/fond ≥ 4,5 (clair et sombre) ; badge clair corrigé (4,25 → 6,27) en assombrissant l'accent ; lien actif corrigé (texte `ink`).
+- Corrigé : déconnexion protégée par jeton CSRF (`logout_path()`), `APP_SECRET` désormais défini hors dépôt (`.env.local`) et documenté.
+- Non fait / à savoir : pas de limitation des tentatives de connexion (`symfony/rate-limiter` absent) ; pas d'en-têtes de sécurité HTTP ; relecture par moi-même uniquement, sans `claude-security`/`code-review` indépendants.
