@@ -1,0 +1,40 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Meubles{% endblock %}
+{% block body %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-3xl font-extrabold">Meubles</h1>
+    <a class="btn-primary" href="{{ path('admin_meuble_new') }}">+ Nouveau meuble</a>
+</div>
+
+{% include '_partials/meuble_filters.html.twig' with {action: path('admin_meuble_index')} %}
+
+<div class="card overflow-x-auto">
+    <table class="w-full min-w-[40rem]">
+        <thead class="border-b border-line"><tr><th class="th">Meuble</th><th class="th">Catégorie</th><th class="th">Prix</th><th class="th">Depuis</th><th class="th text-right">Actions</th></tr></thead>
+        <tbody class="divide-y divide-line">
+            {% for m in result.items %}
+                <tr class="hover:bg-line/30">
+                    <td class="td"><div class="flex items-center gap-3">
+                        {% include '_partials/image.html.twig' with {meuble: m, class: 'h-11 w-11 shrink-0 rounded-lg object-cover'} %}
+                        <a class="font-semibold hover:text-brand" href="{{ path('meuble_show', {id: m.id}) }}">{{ m.nomM }}</a>
+                    </div></td>
+                    <td class="td"><span class="badge">{{ m.category.nomCategory }}</span></td>
+                    <td class="td whitespace-nowrap font-semibold">{{ m.prix|number_format(2, ',', ' ') }} DT</td>
+                    <td class="td whitespace-nowrap text-muted">{{ m.sinceAt|date('d/m/Y') }}</td>
+                    <td class="td"><div class="flex justify-end gap-2">
+                        <a class="btn-accent !py-1.5" href="{{ path('admin_meuble_edit', {id: m.id}) }}">Modifier</a>
+                        <form method="post" action="{{ path('admin_meuble_delete', {id: m.id}) }}" onsubmit="return confirm('Supprimer « {{ m.nomM|e('js') }} » ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete_meuble_' ~ m.id) }}">
+                            <button class="btn-danger !py-1.5">Supprimer</button>
+                        </form>
+                    </div></td>
+                </tr>
+            {% else %}
+                <tr><td class="td text-muted" colspan="5">Aucun meuble ne correspond.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p class="text-sm text-muted">{{ result.total }} résultat{{ result.total > 1 ? 's' : '' }}</p>
+{% include '_partials/pagination.html.twig' with {route: 'admin_meuble_index'} %}
+{% endblock %}

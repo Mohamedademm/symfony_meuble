@@ -3,6 +3,8 @@
 namespace App\Service;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use App\Entity\Meuble;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /** Stocke les images de meubles dans public/uploads/meubles sous un nom aléatoire. */
@@ -22,6 +24,25 @@ class ImageUploader
         $file->move($this->targetDir, $name);
 
         return $name;
+    }
+
+    /** Fichier uploadé prioritaire, sinon lien CDN ; sinon on conserve l'image actuelle. */
+    public function applyFromForm(FormInterface $form, Meuble $meuble): void
+    {
+        $old = $meuble->getImage();
+        $file = $form->get('imageFile')->getData();
+        $url = trim((string) $form->get('imageUrl')->getData());
+
+        if ($file !== null) {
+            $meuble->setImage($this->upload($file));
+        } elseif ($url !== '') {
+            $meuble->setImage($url);
+        } else {
+            return;
+        }
+        if ($old !== $meuble->getImage()) {
+            $this->remove($old);
+        }
     }
 
     /** Supprime un fichier uploadé ; ignore les URL externes et les noms suspects. */

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    {% include '_partials/head.html.twig' %}
+    <title>{% block title %}Dashboard{% endblock %} · Admin Maison Bois</title>
+</head>
+<body class="min-h-screen lg:grid lg:grid-cols-[16rem_1fr]">
+{% set route = app.current_route|default('') %}
+<aside class="border-b border-line bg-surface lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+    <div class="flex items-center justify-between gap-3 px-4 py-4 lg:block">
+        <a href="{{ path('admin_dashboard') }}" class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand text-brand-ink" aria-hidden="true">🛋️</span>
+            <span>Admin<span class="text-brand">Bois</span></span>
+        </a>
+    </div>
+    <nav class="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:pb-0" aria-label="Administration">
+        <a class="nav-link whitespace-nowrap {{ route == 'admin_dashboard' ? 'nav-link-active' }}" href="{{ path('admin_dashboard') }}">📊 Dashboard</a>
+        <a class="nav-link whitespace-nowrap {{ route starts with 'admin_meuble' ? 'nav-link-active' }}" href="{{ path('admin_meuble_index') }}">🪑 Meubles</a>
+        <a class="nav-link whitespace-nowrap {{ route starts with 'admin_category' ? 'nav-link-active' }}" href="{{ path('admin_category_index') }}">🗂️ Catégories</a>
+        <a class="nav-link whitespace-nowrap" href="{{ path('app_home') }}">🌐 Voir le site</a>
+    </nav>
+</aside>
+
+<div class="min-w-0">
+    <header class="flex items-center justify-between gap-3 border-b border-line bg-surface/85 px-4 py-3 backdrop-blur sm:px-8">
+        <p class="text-sm text-muted">Connecté : <strong class="text-ink">{{ app.user.userIdentifier }}</strong></p>
+        <div class="flex items-center gap-2">
+            {% include '_partials/theme_toggle.html.twig' %}
+            <a class="btn-ghost" href="{{ path('app_logout') }}">Déconnexion</a>
+        </div>
+    </header>
+    <main class="space-y-6 px-4 py-8 sm:px-8">
+        {% include '_partials/flashes.html.twig' %}
+        {% block body %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

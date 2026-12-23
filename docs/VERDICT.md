@@ -5,3 +5,8 @@
 - Vérifié dans le navigateur le 23/12/2026 : navbar et liste (images CDN chargées), connexion admin, upload d'un vrai PNG (affiché sur la fiche), suppression (ligne en base à 0, fichier uploadé supprimé du disque).
 - Non vérifié : tests mobile/responsive, exécution de `claude-security`/`code-review` indépendants.
 - Améliorations suggérées : interdire la suppression d'une catégorie (action non demandée par la fiche, donc non ajoutée) ; CSRF explicite testé sur le login ; images Bootstrap en local plutôt que CDN pour usage hors ligne.
+
+## Mise à jour v2 (23/12/2026) — admin, dashboard, Tailwind
+- Prouvé : 12 tests verts (6 + 6 nouveaux : anonyme redirigé, simple utilisateur 403, dashboard, CRUD catégories, refus de supprimer une catégorie non vide, CRUD meubles avec CSRF) ; connexion `admin@gmail.com` → `/admin` vue dans le navigateur ; modes clair et sombre vus (accueil, dashboard, liste admin, formulaire).
+- Non vérifié : rendu mobile, contrastes mesurés par outil (palette choisie pour AA, non mesurée), suppression/édition cliquées à la main dans le navigateur (couvertes par tests).
+- Risque : `admin123` est faible ; ne pas déployer tel quel.

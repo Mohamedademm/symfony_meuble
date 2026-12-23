@@ -2,5 +2,5 @@
 {% if meuble.image %}
     <img src="{{ meuble.imageUrl ? meuble.image : asset('uploads/meubles/' ~ meuble.image) }}" class="{{ class }}" alt="{{ meuble.nomM }}" loading="lazy">
 {% else %}
-    <div class="{{ class }} d-flex align-items-center justify-content-center fs-1" role="img" aria-label="Pas d'image">🛋️</div>
+    <div class="{{ class }} grid place-items-center bg-line/50 text-4xl" role="img" aria-label="Pas d'image">🛋️</div>
 {% endif %}

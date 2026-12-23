@@ -19,12 +19,13 @@ security:
                 login_path: app_login
                 check_path: app_login
                 enable_csrf: true
-                default_target_path: app_home
+                default_target_path: admin_dashboard
             logout:
                 path: app_logout
 
     # Lecture publique ; les écritures sont protégées par #[IsGranted('ROLE_ADMIN')] sur les actions.
     access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
 
 when@test:
     security:

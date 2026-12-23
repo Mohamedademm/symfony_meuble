@@ -1,15 +1,6 @@
 {% extends 'base.html.twig' %}
 {% block title %}{{ titre }}{% endblock %}
 {% block body %}
-<h1>{{ titre }}</h1>
-<div class="card p-4" style="max-width: 720px">
-    {% if meuble.id and meuble.image %}
-        <div class="mb-3">{% include '_partials/image.html.twig' with {class: 'meuble-img rounded', meuble: meuble} %}<div class="form-text">Image actuelle — laissez les champs image vides pour la conserver.</div></div>
-    {% endif %}
-    {{ form_start(form) }}
-        {{ form_widget(form) }}
-        <button class="btn btn-success mt-3">Enregistrer</button>
-        <a class="btn btn-link mt-3" href="{{ meuble.id ? path('meuble_show', {id: meuble.id}) : path('meuble_index') }}">Annuler</a>
-    {{ form_end(form) }}
-</div>
+<h1 class="mb-6 text-3xl font-extrabold">{{ titre }}</h1>
+{% include '_partials/meuble_form_card.html.twig' with {cancel: meuble.id ? path('meuble_show', {id: meuble.id}) : path('meuble_index')} %}
 {% endblock %}

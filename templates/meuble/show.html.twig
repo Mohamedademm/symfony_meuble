@@ -1,27 +1,24 @@
 {% extends 'base.html.twig' %}
 {% block title %}{{ meuble.nomM }}{% endblock %}
 {% block body %}
-<div class="card overflow-hidden">
-    <div class="row g-0">
-        <div class="col-md-6">{% include '_partials/image.html.twig' with {class: 'meuble-img-lg'} %}</div>
-        <div class="col-md-6 p-4">
-            <h1>{{ meuble.nomM }}</h1>
-            <p><a class="badge text-bg-info text-decoration-none" href="{{ path('category_show', {id: meuble.category.id}) }}">{{ meuble.category.nomCategory }}</a></p>
-            <p class="fs-3 fw-bold">{{ meuble.prix|number_format(2, ',', ' ') }} DT</p>
-            <p class="text-muted">En vente depuis le {{ meuble.sinceAt|date('d/m/Y') }}</p>
-            <p>{{ meuble.description ? meuble.description|nl2br : 'Pas de description.' }}</p>
-
-            <div class="d-flex flex-wrap gap-2 mt-4">
-                <a class="btn btn-outline-secondary" href="{{ path('meuble_index') }}">← Liste</a>
-                {% if is_granted('ROLE_ADMIN') %}
-                    <a class="btn btn-warning" href="{{ path('meuble_edit', {id: meuble.id}) }}">Modifier</a>
-                    <form method="post" action="{{ path('meuble_delete', {id: meuble.id}) }}" onsubmit="return confirm('Supprimer ce meuble ?');">
-                        <input type="hidden" name="_token" value="{{ csrf_token('delete_meuble_' ~ meuble.id) }}">
-                        <button class="btn btn-danger">Supprimer</button>
-                    </form>
-                {% endif %}
-            </div>
+<article class="card grid overflow-hidden md:grid-cols-2">
+    {% include '_partials/image.html.twig' with {class: 'h-full max-h-[28rem] min-h-64 w-full object-cover'} %}
+    <div class="space-y-4 p-6 sm:p-8">
+        <a class="badge" href="{{ path('category_show', {id: meuble.category.id}) }}">{{ meuble.category.nomCategory }}</a>
+        <h1 class="text-3xl font-extrabold">{{ meuble.nomM }}</h1>
+        <p class="text-3xl font-extrabold text-brand">{{ meuble.prix|number_format(2, ',', ' ') }} DT</p>
+        <p class="text-sm text-muted">En vente depuis le {{ meuble.sinceAt|date('d/m/Y') }}</p>
+        <p class="leading-relaxed">{{ meuble.description ? meuble.description|nl2br : 'Pas de description.' }}</p>
+        <div class="flex flex-wrap gap-2 pt-2">
+            <a class="btn-ghost" href="{{ path('meuble_index') }}">← Liste</a>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a class="btn-accent" href="{{ path('meuble_edit', {id: meuble.id}) }}">Modifier</a>
+                <form method="post" action="{{ path('meuble_delete', {id: meuble.id}) }}" onsubmit="return confirm('Supprimer ce meuble ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete_meuble_' ~ meuble.id) }}">
+                    <button class="btn-danger">Supprimer</button>
+                </form>
+            {% endif %}
         </div>
     </div>
-</div>
+</article>
 {% endblock %}

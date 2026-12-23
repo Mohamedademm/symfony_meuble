@@ -1,0 +1,12 @@
+{# Paramètres : route, result, q, selected, sort #}
+{% if result.pages > 1 %}
+<nav class="mt-8" aria-label="Pagination"><ul class="flex flex-wrap justify-center gap-1.5">
+    {% for p in 1..result.pages %}
+        <li>
+            <a class="grid h-10 min-w-10 place-items-center rounded-xl border px-3 text-sm font-semibold transition {{ p == result.page ? 'border-brand bg-brand text-brand-ink' : 'border-line bg-surface hover:bg-line/50' }}"
+               {{ p == result.page ? 'aria-current="page"' }}
+               href="{{ path(route, {q: q, category: selected ? selected.id : null, sort: sort, page: p}) }}">{{ p }}</a>
+        </li>
+    {% endfor %}
+</ul></nav>
+{% endif %}

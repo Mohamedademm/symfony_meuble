@@ -1,0 +1,6 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}{{ titre }}{% endblock %}
+{% block body %}
+<h1 class="text-3xl font-extrabold">{{ titre }}</h1>
+{% include '_partials/meuble_form_card.html.twig' with {cancel: path('admin_meuble_index')} %}
+{% endblock %}

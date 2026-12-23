@@ -1,0 +1,51 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+        <h1 class="text-3xl font-extrabold">Dashboard</h1>
+        <p class="text-muted">Vue d'ensemble du catalogue.</p>
+    </div>
+    <div class="flex gap-2">
+        <a class="btn-primary" href="{{ path('admin_meuble_new') }}">+ Nouveau meuble</a>
+        <a class="btn-ghost" href="{{ path('admin_category_new') }}">+ Nouvelle catégorie</a>
+    </div>
+</div>
+
+<section class="grid gap-4 sm:grid-cols-3" aria-label="Statistiques">
+    <div class="card p-5"><p class="text-sm font-medium text-muted">Meubles</p><p class="mt-1 text-4xl font-extrabold text-brand">{{ stats.count }}</p></div>
+    <div class="card p-5"><p class="text-sm font-medium text-muted">Catégories</p><p class="mt-1 text-4xl font-extrabold text-accent">{{ nbCategories }}</p></div>
+    <div class="card p-5"><p class="text-sm font-medium text-muted">Prix moyen</p><p class="mt-1 text-4xl font-extrabold">{{ stats.avg is null ? '—' : stats.avg|number_format(0, ',', ' ') ~ ' DT' }}</p></div>
+</section>
+
+<div class="grid gap-6 xl:grid-cols-2">
+    <section class="card p-6">
+        <h2 class="mb-4 text-lg font-bold">Meubles par catégorie</h2>
+        <ul class="space-y-3">
+            {% for row in parCategorie %}
+                <li>
+                    <div class="mb-1 flex justify-between text-sm"><span class="font-medium">{{ row.category.nomCategory }}</span><span class="text-muted">{{ row.total }}</span></div>
+                    <div class="h-2.5 overflow-hidden rounded-full bg-line" role="img" aria-label="{{ row.total }} meubles"><div class="h-full rounded-full bg-brand" style="width: {{ (row.total / max * 100)|round }}%"></div></div>
+                </li>
+            {% else %}
+                <li class="text-muted">Aucune catégorie.</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="card p-6">
+        <h2 class="mb-4 text-lg font-bold">Derniers meubles</h2>
+        <ul class="divide-y divide-line">
+            {% for m in derniers|slice(0, 5) %}
+                <li class="flex items-center gap-3 py-3">
+                    {% include '_partials/image.html.twig' with {meuble: m, class: 'h-12 w-12 shrink-0 rounded-lg object-cover'} %}
+                    <div class="min-w-0 flex-1"><p class="truncate font-medium">{{ m.nomM }}</p><p class="text-xs text-muted">{{ m.category.nomCategory }} · {{ m.sinceAt|date('d/m/Y') }}</p></div>
+                    <a class="btn-ghost !py-1.5" href="{{ path('admin_meuble_edit', {id: m.id}) }}">Modifier</a>
+                </li>
+            {% else %}
+                <li class="py-3 text-muted">Aucun meuble.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
+{% endblock %}

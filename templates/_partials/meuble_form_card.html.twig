@@ -1,0 +1,16 @@
+{# Paramètres : form, meuble, cancel #}
+<div class="card max-w-2xl p-6 sm:p-8">
+    {% if meuble.id and meuble.image %}
+        <div class="mb-6">
+            {% include '_partials/image.html.twig' with {class: 'h-40 w-64 rounded-xl object-cover'} %}
+            <p class="field-help">Image actuelle — laissez les champs image vides pour la conserver.</p>
+        </div>
+    {% endif %}
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <div class="flex gap-2 pt-2">
+            <button class="btn-primary">Enregistrer</button>
+            <a class="btn-ghost" href="{{ cancel }}">Annuler</a>
+        </div>
+    {{ form_end(form) }}
+</div>

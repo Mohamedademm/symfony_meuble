@@ -1,20 +1,18 @@
 {% extends 'base.html.twig' %}
 {% block title %}Catégories{% endblock %}
 {% block body %}
-<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
-    <h1>Catégories</h1>
-    {% if is_granted('ROLE_ADMIN') %}<a class="btn btn-primary" href="{{ path('category_new') }}">+ Ajouter une catégorie</a>{% endif %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-3xl font-extrabold">Catégories</h1>
+    {% if is_granted('ROLE_ADMIN') %}<a class="btn-primary" href="{{ path('category_new') }}">+ Ajouter une catégorie</a>{% endif %}
 </div>
-<div class="row g-3">
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {% for row in rows %}
-        <div class="col-sm-6 col-lg-4">
-            <div class="card h-100"><div class="card-body">
-                <h2 class="h5"><a class="stretched-link text-decoration-none" href="{{ path('category_show', {id: row.category.id}) }}">{{ row.category.nomCategory }}</a></h2>
-                <p class="text-muted mb-0">{{ row.total }} meuble{{ row.total > 1 ? 's' : '' }}</p>
-            </div></div>
-        </div>
+        <a href="{{ path('category_show', {id: row.category.id}) }}" class="card block p-6 transition hover:-translate-y-1 hover:border-brand">
+            <h2 class="text-xl font-bold">{{ row.category.nomCategory }}</h2>
+            <p class="mt-1 text-sm text-muted">{{ row.total }} meuble{{ row.total > 1 ? 's' : '' }}</p>
+        </a>
     {% else %}
-        <p class="text-muted">Aucune catégorie. {% if is_granted('ROLE_ADMIN') %}Commencez par en ajouter une.{% endif %}</p>
+        <p class="text-muted">Aucune catégorie.</p>
     {% endfor %}
 </div>
 {% endblock %}

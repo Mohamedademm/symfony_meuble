@@ -1,0 +1,14 @@
+{# Paramètres : action, q, categories, selected, sort #}
+<form class="card mb-6 grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-[1fr_14rem_12rem_auto]" method="get" action="{{ action }}" role="search">
+    <input type="search" name="q" value="{{ q }}" class="input" placeholder="Rechercher un nom…" aria-label="Rechercher">
+    <select name="category" class="input" aria-label="Catégorie">
+        <option value="">Toutes les catégories</option>
+        {% for c in categories %}<option value="{{ c.id }}" {{ selected and selected.id == c.id ? 'selected' }}>{{ c.nomCategory }}</option>{% endfor %}
+    </select>
+    <select name="sort" class="input" aria-label="Tri">
+        {% for key, label in {nom: 'Nom (A-Z)', prix_asc: 'Prix croissant', prix_desc: 'Prix décroissant', recent: 'Plus récents'} %}
+            <option value="{{ key }}" {{ sort == key ? 'selected' }}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn-primary">Filtrer</button>
+</form>

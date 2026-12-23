@@ -10,7 +10,6 @@ use App\Repository\MeubleRepository;
 use App\Service\ImageUploader;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -56,7 +55,7 @@ class MeubleController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->applyImage($form, $meuble);
+            $this->uploader->applyFromForm($form, $meuble);
             $em->persist($meuble);
             $em->flush();
             $this->addFlash('success', 'Meuble « ' . $meuble->getNomM() . ' » ajouté.');
@@ -85,7 +84,7 @@ class MeubleController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->applyImage($form, $meuble);
+            $this->uploader->applyFromForm($form, $meuble);
             $em->flush();
             $this->addFlash('success', 'Meuble « ' . $meuble->getNomM() . ' » modifié.');
 
@@ -112,24 +111,5 @@ class MeubleController extends AbstractController
         $this->addFlash('success', 'Meuble « ' . $nom . ' » supprimé.');
 
         return $this->redirectToRoute('meuble_index');
-    }
-
-    /** Fichier uploadé prioritaire, sinon lien CDN ; sinon on conserve l'image actuelle. */
-    private function applyImage(FormInterface $form, Meuble $meuble): void
-    {
-        $old = $meuble->getImage();
-        $file = $form->get('imageFile')->getData();
-        $url = trim((string) $form->get('imageUrl')->getData());
-
-        if ($file !== null) {
-            $meuble->setImage($this->uploader->upload($file));
-        } elseif ($url !== '') {
-            $meuble->setImage($url);
-        } else {
-            return;
-        }
-        if ($old !== $meuble->getImage()) {
-            $this->uploader->remove($old);
-        }
     }
 }

@@ -1,18 +1,34 @@
 {% extends 'base.html.twig' %}
 {% block title %}Accueil{% endblock %}
 {% block body %}
-<h1>Catalogue de meubles</h1>
-<div class="row g-3 mb-4">
-    <div class="col-md-4"><div class="card text-center p-3"><div class="fs-2 fw-bold">{{ nbCategories }}</div>catégories</div></div>
-    <div class="col-md-4"><div class="card text-center p-3"><div class="fs-2 fw-bold">{{ stats.count }}</div>meubles</div></div>
-    <div class="col-md-4"><div class="card text-center p-3"><div class="fs-2 fw-bold">{{ stats.avg is null ? '—' : stats.avg|number_format(2, ',', ' ') ~ ' DT' }}</div>prix moyen</div></div>
-</div>
-<h2 class="h4 mb-3">Dernières nouveautés</h2>
-<div class="row g-3">
-    {% for m in derniers %}
-        {% include '_partials/meuble_card.html.twig' %}
-    {% else %}
-        <p class="text-muted">Aucun meuble pour le moment.</p>
+<section class="card relative overflow-hidden px-6 py-12 sm:px-12">
+    <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand/15 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
+    <div class="relative max-w-2xl">
+        <p class="badge mb-4">Catalogue 2026</p>
+        <h1 class="text-4xl font-extrabold sm:text-5xl">Des meubles qui donnent <span class="text-brand">du caractère</span> à votre maison.</h1>
+        <p class="mt-4 text-lg text-muted">Parcourez {{ stats.count }} meubles répartis dans {{ nbCategories }} catégories : salon, chambre, cuisine, bureau, jardin.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+            <a class="btn-primary" href="{{ path('meuble_index') }}">Voir les meubles</a>
+            <a class="btn-ghost" href="{{ path('category_index') }}">Parcourir les catégories</a>
+        </div>
+    </div>
+</section>
+
+<section class="mt-8 grid gap-4 sm:grid-cols-3" aria-label="Statistiques">
+    {% for label, value in {'Catégories': nbCategories, 'Meubles': stats.count, 'Prix moyen': (stats.avg is null ? '—' : stats.avg|number_format(2, ',', ' ') ~ ' DT')} %}
+        <div class="card p-5"><p class="text-sm font-medium text-muted">{{ label }}</p><p class="mt-1 text-3xl font-extrabold">{{ value }}</p></div>
     {% endfor %}
-</div>
+</section>
+
+<section class="mt-10">
+    <h2 class="mb-4 text-2xl font-bold">Dernières nouveautés</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {% for m in derniers %}
+            {% include '_partials/meuble_card.html.twig' %}
+        {% else %}
+            <p class="text-muted">Aucun meuble pour le moment.</p>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}

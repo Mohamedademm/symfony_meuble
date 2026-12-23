@@ -14,10 +14,13 @@ php bin/console doctrine:migrations:migrate
 php bin/console doctrine:fixtures:load
 php -S 127.0.0.1:8000 -t public
 ```
-Compte admin de démonstration (fictif, local) : `admin@meubles.test` / `admin123`.
+Compte administrateur : `admin@gmail.com` / `admin123` (démo locale, mot de passe faible : à changer avant toute mise en ligne). Création : `php bin/console app:create-admin EMAIL MOT_DE_PASSE`. Après connexion : dashboard `/admin` (CRUD meubles et catégories).
 
 ## Tests
 Copier `.env.local` vers `.env.test.local`, puis :
 `php bin/console doctrine:database:create --env=test`, `doctrine:migrations:migrate --env=test`, `php bin/phpunit`.
 
 `make:crud` n'est pas utilisé : contrôleurs, formulaires et vues écrits à la main.
+
+## Design (Tailwind CSS, mode clair/sombre)
+`npm install` puis `npm run build` (le CSS compilé `public/build/app.css` est versionné ; `npm run watch` en développement). Palette : variables CSS dans `assets/app.css`, bascule clair/sombre mémorisée (`localStorage`), préférence système par défaut.

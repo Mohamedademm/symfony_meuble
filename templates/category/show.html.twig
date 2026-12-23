@@ -1,17 +1,17 @@
 {% extends 'base.html.twig' %}
 {% block title %}{{ category.nomCategory }}{% endblock %}
 {% block body %}
-<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
-    <h1>{{ category.nomCategory }}</h1>
-    {% if is_granted('ROLE_ADMIN') %}<a class="btn btn-primary" href="{{ path('meuble_new', {category: category.id}) }}">+ Ajouter un meuble ici</a>{% endif %}
+<div class="mb-2 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-3xl font-extrabold">{{ category.nomCategory }}</h1>
+    {% if is_granted('ROLE_ADMIN') %}<a class="btn-primary" href="{{ path('meuble_new', {category: category.id}) }}">+ Ajouter un meuble ici</a>{% endif %}
 </div>
-<p class="text-muted">{{ category.meubles|length }} meuble{{ category.meubles|length > 1 ? 's' : '' }} dans cette catégorie.</p>
-<div class="row g-3">
+<p class="mb-6 text-sm text-muted">{{ category.meubles|length }} meuble{{ category.meubles|length > 1 ? 's' : '' }} dans cette catégorie.</p>
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {% for m in category.meubles %}
         {% include '_partials/meuble_card.html.twig' %}
     {% else %}
         <p class="text-muted">Aucun meuble dans cette catégorie.</p>
     {% endfor %}
 </div>
-<a class="btn btn-link mt-3" href="{{ path('category_index') }}">← Toutes les catégories</a>
+<a class="btn-ghost mt-8" href="{{ path('category_index') }}">← Toutes les catégories</a>
 {% endblock %}

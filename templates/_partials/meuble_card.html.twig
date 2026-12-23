@@ -1,11 +1,9 @@
 {# Paramètre : m (Meuble) #}
-<div class="col-sm-6 col-lg-4">
-    <div class="card h-100">
-        {% include '_partials/image.html.twig' with {meuble: m, class: 'card-img-top meuble-img'} %}
-        <div class="card-body">
-            <h2 class="h5 card-title mb-1"><a class="stretched-link text-decoration-none text-dark" href="{{ path('meuble_show', {id: m.id}) }}">{{ m.nomM }}</a></h2>
-            <span class="badge text-bg-info">{{ m.category.nomCategory }}</span>
-            <p class="fw-bold fs-5 mt-2 mb-0">{{ m.prix|number_format(2, ',', ' ') }} DT</p>
-        </div>
+<article class="card group relative overflow-hidden transition hover:-translate-y-1">
+    {% include '_partials/image.html.twig' with {meuble: m, class: 'aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.03]'} %}
+    <div class="space-y-2 p-4">
+        <span class="badge">{{ m.category.nomCategory }}</span>
+        <h2 class="card-title text-base font-bold leading-snug"><a class="after:absolute after:inset-0" href="{{ path('meuble_show', {id: m.id}) }}">{{ m.nomM }}</a></h2>
+        <p class="text-lg font-extrabold text-brand">{{ m.prix|number_format(2, ',', ' ') }} DT</p>
     </div>
-</div>
+</article>
