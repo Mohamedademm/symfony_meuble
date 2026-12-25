@@ -20,3 +20,8 @@
 - Ajouté : `symfony/rate-limiter` + `login_throttling` (5 échecs / 15 min, par IP et identifiant), message dédié sur la page de connexion.
 - Prouvé : `LoginThrottlingTest::testLockedAfterFiveFailedAttempts` (5 échecs puis le BON mot de passe est refusé) ; retrait du correctif → rouge, restauré (cmp identique) ; suite complète 13 tests verts.
 - Non vérifié : comportement derrière un proxy (IP vue = celle du proxy) ; stockage = cache fichiers (suffisant en mono-serveur).
+
+## Mise à jour v5 (25/12/2026) — correction du filtre (erreur 400)
+- Cause : `getInt('category')` lève une erreur 400 quand le formulaire envoie `category=` (« Toutes les catégories »). Même risque pour `page=abc` ou des paramètres en tableau.
+- Corrigé : lecture tolérante (`MeubleFilterTrait`) pour la liste publique, la liste admin et le pré-remplissage de catégorie.
+- Prouvé : `FilterParamsTest` (8 cas) rouge avant (6 échecs, dont l'URL exacte du bug), vert après ; suite complète 21 tests verts ; URL du bug testée dans le navigateur (« banc » → 1 résultat).

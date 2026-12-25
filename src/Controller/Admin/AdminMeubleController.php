@@ -2,6 +2,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Controller\MeubleFilterTrait;
 use App\Entity\Category;
 use App\Entity\Meuble;
 use App\Form\MeubleType;
@@ -20,6 +21,8 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('ROLE_ADMIN')]
 class AdminMeubleController extends AbstractController
 {
+    use MeubleFilterTrait;
+
     public function __construct(private readonly ImageUploader $uploader)
     {
     }
@@ -27,25 +30,14 @@ class AdminMeubleController extends AbstractController
     #[Route('', name: 'admin_meuble_index', methods: ['GET'])]
     public function index(Request $request, MeubleRepository $repo, CategoryRepository $categories): Response
     {
-        $q = $request->query->getString('q');
-        $sort = $request->query->getString('sort', 'nom');
-        $catId = $request->query->getInt('category');
-        $category = $catId > 0 ? $categories->find($catId) : null;
-
-        return $this->render('admin/meuble/index.html.twig', [
-            'result' => $repo->search($q, $category, $sort, $request->query->getInt('page', 1)),
-            'categories' => $categories->findBy([], ['nomCategory' => 'ASC']),
-            'q' => $q,
-            'sort' => $sort,
-            'selected' => $category,
-        ]);
+        return $this->render('admin/meuble/index.html.twig', $this->filterView($request, $repo, $categories));
     }
 
     #[Route('/new', name: 'admin_meuble_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $meuble = (new Meuble())->setSinceAt(new \DateTime('today'));
-        $catId = $request->query->getInt('category');
+        $catId = $this->intParam($request, 'category');
         if ($catId > 0 && ($cat = $em->getRepository(Category::class)->find($catId))) {
             $meuble->setCategory($cat);
         }

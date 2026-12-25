@@ -18,6 +18,8 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[Route('/meubles')]
 class MeubleController extends AbstractController
 {
+    use MeubleFilterTrait;
+
     public function __construct(private readonly ImageUploader $uploader)
     {
     }
@@ -25,18 +27,7 @@ class MeubleController extends AbstractController
     #[Route('', name: 'meuble_index', methods: ['GET'])]
     public function index(Request $request, MeubleRepository $repo, CategoryRepository $categories): Response
     {
-        $q = $request->query->getString('q');
-        $sort = $request->query->getString('sort', 'nom');
-        $catId = $request->query->getInt('category');
-        $category = $catId > 0 ? $categories->find($catId) : null;
-
-        return $this->render('meuble/index.html.twig', [
-            'result' => $repo->search($q, $category, $sort, $request->query->getInt('page', 1)),
-            'categories' => $categories->findBy([], ['nomCategory' => 'ASC']),
-            'q' => $q,
-            'sort' => $sort,
-            'selected' => $category,
-        ]);
+        return $this->render('meuble/index.html.twig', $this->filterView($request, $repo, $categories));
     }
 
     /** Ajouter un meuble (catégorie préremplie via ?category=ID). */
@@ -46,7 +37,7 @@ class MeubleController extends AbstractController
     {
         $meuble = new Meuble();
         $meuble->setSinceAt(new \DateTime('today'));
-        $catId = $request->query->getInt('category');
+        $catId = $this->intParam($request, 'category');
         if ($catId > 0 && ($cat = $em->getRepository(Category::class)->find($catId))) {
             $meuble->setCategory($cat);
         }
