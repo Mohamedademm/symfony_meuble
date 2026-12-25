@@ -14,4 +14,9 @@
 ## Mise à jour v3 (23/12/2026) — mobile, contrastes, sécurité
 - Prouvé : rendu mobile 375 px (liste publique et liste admin) sans débordement horizontal (scrollWidth = clientWidth) ; en-tête public corrigé (retour à la ligne propre). Contrastes WCAG calculés : tous les couples texte/fond ≥ 4,5 (clair et sombre) ; badge clair corrigé (4,25 → 6,27) en assombrissant l'accent ; lien actif corrigé (texte `ink`).
 - Corrigé : déconnexion protégée par jeton CSRF (`logout_path()`), `APP_SECRET` désormais défini hors dépôt (`.env.local`) et documenté.
-- Non fait / à savoir : pas de limitation des tentatives de connexion (`symfony/rate-limiter` absent) ; pas d'en-têtes de sécurité HTTP ; relecture par moi-même uniquement, sans `claude-security`/`code-review` indépendants.
+- Non fait / à savoir : pas d'en-têtes de sécurité HTTP ; relecture par moi-même uniquement, sans `claude-security`/`code-review` indépendants.
+
+## Mise à jour v4 (25/12/2026) — limitation des tentatives de connexion
+- Ajouté : `symfony/rate-limiter` + `login_throttling` (5 échecs / 15 min, par IP et identifiant), message dédié sur la page de connexion.
+- Prouvé : `LoginThrottlingTest::testLockedAfterFiveFailedAttempts` (5 échecs puis le BON mot de passe est refusé) ; retrait du correctif → rouge, restauré (cmp identique) ; suite complète 13 tests verts.
+- Non vérifié : comportement derrière un proxy (IP vue = celle du proxy) ; stockage = cache fichiers (suffisant en mono-serveur).

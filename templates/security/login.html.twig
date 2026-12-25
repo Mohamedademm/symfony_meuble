@@ -4,7 +4,7 @@
 <div class="mx-auto max-w-md">
     <h1 class="mb-6 text-center text-3xl font-extrabold">Connexion administrateur</h1>
     <div class="card p-6 sm:p-8">
-        {% if error %}<p class="field-error mb-4" role="alert">Identifiants invalides.</p>{% endif %}
+        {% if error %}<p class="field-error mb-4" role="alert">{{ throttled ? 'Trop de tentatives échouées. Réessayez dans 15 minutes.' : 'Identifiants invalides.' }}</p>{% endif %}
         <form method="post" class="space-y-5">
             <div>
                 <label class="label" for="username">E-mail</label>

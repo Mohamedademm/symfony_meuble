@@ -5,6 +5,7 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class SecurityController extends AbstractController
@@ -18,7 +19,8 @@ class SecurityController extends AbstractController
 
         return $this->render('security/login.html.twig', [
             'last_username' => $auth->getLastUsername(),
-            'error' => $auth->getLastAuthenticationError(),
+            'error' => $error = $auth->getLastAuthenticationError(),
+            'throttled' => $error instanceof TooManyLoginAttemptsAuthenticationException,
         ]);
     }
 
