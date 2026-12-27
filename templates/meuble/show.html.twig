@@ -14,7 +14,6 @@
             {% if is_granted('ROLE_ADMIN') %}
                 <a class="btn-accent" href="{{ path('meuble_edit', {id: meuble.id}) }}">Modifier</a>
                 <form method="post" action="{{ path('meuble_delete', {id: meuble.id}) }}" onsubmit="return confirm('Supprimer ce meuble ?');">
-                    <input type="hidden" name="_token" value="{{ csrf_token('delete_meuble_' ~ meuble.id) }}">
                     <button class="btn-danger">Supprimer</button>
                 </form>
             {% endif %}

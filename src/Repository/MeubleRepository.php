@@ -8,7 +8,6 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 
-/** @extends ServiceEntityRepository<Meuble> */
 class MeubleRepository extends ServiceEntityRepository
 {
     public const PER_PAGE = 9;
@@ -25,11 +24,6 @@ class MeubleRepository extends ServiceEntityRepository
         parent::__construct($registry, Meuble::class);
     }
 
-    /**
-     * Recherche paginée : nom (contient), catégorie, tri en liste blanche.
-     *
-     * @return array{items: list<Meuble>, total: int, pages: int, page: int}
-     */
     public function search(?string $q, ?Category $category, string $sort, int $page): array
     {
         $page = max(1, $page);
@@ -60,7 +54,6 @@ class MeubleRepository extends ServiceEntityRepository
         ];
     }
 
-    /** @return array{count: int, avg: float|null} */
     public function stats(): array
     {
         $row = $this->createQueryBuilder('m')

@@ -29,7 +29,6 @@ class Meuble
     #[Assert\NotNull(message: 'La date est obligatoire.')]
     private ?\DateTimeInterface $sinceAt = null;
 
-    /** Nom d'un fichier uploadé (public/uploads/meubles) ou URL complète (CDN). */
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
 

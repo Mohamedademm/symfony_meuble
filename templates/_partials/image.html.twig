@@ -1,4 +1,3 @@
-{# Paramètres : meuble, class #}
 {% if meuble.image %}
     <img src="{{ meuble.imageUrl ? meuble.image : asset('uploads/meubles/' ~ meuble.image) }}" class="{{ class }}" alt="{{ meuble.nomM }}" loading="lazy">
 {% else %}

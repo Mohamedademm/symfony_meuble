@@ -1,4 +1,3 @@
-/** @type {import('tailwindcss').Config} */
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 module.exports = {

@@ -21,11 +21,9 @@ security:
             form_login:
                 login_path: app_login
                 check_path: app_login
-                enable_csrf: true
                 default_target_path: admin_dashboard
             logout:
                 path: app_logout
-                enable_csrf: true
 
     # Lecture publique ; les écritures sont protégées par #[IsGranted('ROLE_ADMIN')] sur les actions.
     access_control:

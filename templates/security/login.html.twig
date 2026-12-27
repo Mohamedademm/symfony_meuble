@@ -14,7 +14,6 @@
                 <label class="label" for="password">Mot de passe</label>
                 <input type="password" id="password" name="_password" class="input" autocomplete="current-password" required>
             </div>
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
             <button class="btn-primary w-full">Se connecter</button>
         </form>
     </div>

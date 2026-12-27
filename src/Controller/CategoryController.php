@@ -21,7 +21,6 @@ class CategoryController extends AbstractController
         return $this->render('category/index.html.twig', ['rows' => $repo->findAllWithCount()]);
     }
 
-    /** Ajouter une catégorie. */
     #[Route('/new', name: 'category_new', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
     public function add(Request $request, EntityManagerInterface $em): Response
@@ -41,7 +40,6 @@ class CategoryController extends AbstractController
         return $this->render('category/new.html.twig', ['form' => $form]);
     }
 
-    /** Afficher une catégorie et ses meubles. */
     #[Route('/{id<\d+>}', name: 'category_show', methods: ['GET'])]
     public function show(Category $category): Response
     {

@@ -2,6 +2,8 @@
 
 Polytech Sousse. Cahier des charges et plan : `docs/`.
 
+start
+php -S 127.0.0.1:8000 -t public
 ## Installation
 ```
 composer install
@@ -10,7 +12,6 @@ docker run -d --name meubles-db -e POSTGRES_USER=app -e POSTGRES_PASSWORD=meuble
 Créer `.env.local` : `DATABASE_URL="postgresql://app:meubles_dev@127.0.0.1:5436/ProjectDB?serverVersion=16&charset=utf8"`
 ```
 php bin/console doctrine:database:create
-php bin/console doctrine:migrations:migrate
 php bin/console doctrine:fixtures:load
 php -S 127.0.0.1:8000 -t public
 ```

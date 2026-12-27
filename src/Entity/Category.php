@@ -23,7 +23,6 @@ class Category
     #[Assert\Length(max: 100, maxMessage: '100 caractères maximum.')]
     private ?string $nomCategory = null;
 
-    /** @var Collection<int, Meuble> */
     #[ORM\OneToMany(mappedBy: 'category', targetEntity: Meuble::class)]
     #[ORM\OrderBy(['nomM' => 'ASC'])]
     private Collection $meubles;
@@ -50,7 +49,6 @@ class Category
         return $this;
     }
 
-    /** @return Collection<int, Meuble> */
     public function getMeubles(): Collection
     {
         return $this->meubles;

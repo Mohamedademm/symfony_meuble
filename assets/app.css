@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Palette : jetons en triplets RGB (clair par défaut, sombre avec la classe .dark sur <html>). */
 @layer base {
   :root {
     --bg: 248 246 242;

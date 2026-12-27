@@ -24,7 +24,6 @@
                     <td class="td"><div class="flex justify-end gap-2">
                         <a class="btn-accent !py-1.5" href="{{ path('admin_meuble_edit', {id: m.id}) }}">Modifier</a>
                         <form method="post" action="{{ path('admin_meuble_delete', {id: m.id}) }}" onsubmit="return confirm('Supprimer « {{ m.nomM|e('js') }} » ?');">
-                            <input type="hidden" name="_token" value="{{ csrf_token('delete_meuble_' ~ m.id) }}">
                             <button class="btn-danger !py-1.5">Supprimer</button>
                         </form>
                     </div></td>

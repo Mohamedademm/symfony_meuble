@@ -12,7 +12,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-/** CRUD complet des catégories (écrit à la main, sans make:crud). */
 #[Route('/admin/categories')]
 #[IsGranted('ROLE_ADMIN')]
 class AdminCategoryController extends AbstractController
@@ -56,11 +55,9 @@ class AdminCategoryController extends AbstractController
     }
 
     #[Route('/{id<\d+>}/delete', name: 'admin_category_delete', methods: ['POST'])]
-    public function delete(Request $request, Category $category, EntityManagerInterface $em): Response
+    public function delete(Category $category, EntityManagerInterface $em): Response
     {
-        if (!$this->isCsrfTokenValid('delete_category_' . $category->getId(), $request->request->getString('_token'))) {
-            $this->addFlash('danger', 'Jeton de sécurité invalide, suppression annulée.');
-        } elseif (!$category->getMeubles()->isEmpty()) {
+        if (!$category->getMeubles()->isEmpty()) {
             $this->addFlash('danger', 'Impossible de supprimer « ' . $category->getNomCategory() . ' » : elle contient encore des meubles.');
         } else {
             $nom = $category->getNomCategory();

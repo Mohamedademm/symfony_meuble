@@ -9,7 +9,6 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-/** Données de démonstration (local uniquement). Compte admin fictif : admin@gmail.com / admin123 */
 class AppFixtures extends Fixture
 {
     private const DATA = [

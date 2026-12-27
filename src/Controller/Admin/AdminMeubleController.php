@@ -2,13 +2,10 @@
 
 namespace App\Controller\Admin;
 
-use App\Controller\MeubleFilterTrait;
-use App\Entity\Category;
 use App\Entity\Meuble;
 use App\Form\MeubleType;
 use App\Repository\CategoryRepository;
 use App\Repository\MeubleRepository;
-use App\Service\ImageUploader;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,39 +13,46 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-/** CRUD complet des meubles (écrit à la main, sans make:crud). */
 #[Route('/admin/meubles')]
 #[IsGranted('ROLE_ADMIN')]
 class AdminMeubleController extends AbstractController
 {
-    use MeubleFilterTrait;
-
-    public function __construct(private readonly ImageUploader $uploader)
-    {
-    }
-
     #[Route('', name: 'admin_meuble_index', methods: ['GET'])]
-    public function index(Request $request, MeubleRepository $repo, CategoryRepository $categories): Response
+    public function index(Request $request, MeubleRepository $repo, CategoryRepository $categoryRepo): Response
     {
-        return $this->render('admin/meuble/index.html.twig', $this->filterView($request, $repo, $categories));
+        $q = trim((string) $request->query->get('q'));
+        $sort = (string) $request->query->get('sort') ?: 'nom';
+        $page = max(1, (int) $request->query->get('page'));
+        $category = null;
+        if ((int) $request->query->get('category') > 0) {
+            $category = $categoryRepo->find((int) $request->query->get('category'));
+        }
+
+        return $this->render('admin/meuble/index.html.twig', [
+            'result' => $repo->search($q, $category, $sort, $page),
+            'categories' => $categoryRepo->findBy([], ['nomCategory' => 'ASC']),
+            'q' => $q,
+            'sort' => $sort,
+            'selected' => $category,
+        ]);
     }
 
     #[Route('/new', name: 'admin_meuble_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $em): Response
+    public function new(Request $request, EntityManagerInterface $em, CategoryRepository $categoryRepo): Response
     {
-        $meuble = (new Meuble())->setSinceAt(new \DateTime('today'));
-        $catId = $this->intParam($request, 'category');
-        if ($catId > 0 && ($cat = $em->getRepository(Category::class)->find($catId))) {
-            $meuble->setCategory($cat);
+        $meuble = new Meuble();
+        $meuble->setSinceAt(new \DateTime('today'));
+        if ((int) $request->query->get('category') > 0) {
+            $meuble->setCategory($categoryRepo->find((int) $request->query->get('category')));
         }
 
         $form = $this->createForm(MeubleType::class, $meuble);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->uploader->applyFromForm($form, $meuble);
+            $this->saveImage($form, $meuble);
             $em->persist($meuble);
             $em->flush();
-            $this->addFlash('success', 'Meuble « ' . $meuble->getNomM() . ' » créé.');
+            $this->addFlash('success', 'Meuble créé.');
 
             return $this->redirectToRoute('admin_meuble_index');
         }
@@ -65,9 +69,9 @@ class AdminMeubleController extends AbstractController
         }
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->uploader->applyFromForm($form, $meuble);
+            $this->saveImage($form, $meuble);
             $em->flush();
-            $this->addFlash('success', 'Meuble « ' . $meuble->getNomM() . ' » mis à jour.');
+            $this->addFlash('success', 'Meuble mis à jour.');
 
             return $this->redirectToRoute('admin_meuble_index');
         }
@@ -76,20 +80,45 @@ class AdminMeubleController extends AbstractController
     }
 
     #[Route('/{id<\d+>}/delete', name: 'admin_meuble_delete', methods: ['POST'])]
-    public function delete(Request $request, Meuble $meuble, EntityManagerInterface $em): Response
+    public function delete(Meuble $meuble, EntityManagerInterface $em): Response
     {
-        if (!$this->isCsrfTokenValid('delete_meuble_' . $meuble->getId(), $request->request->getString('_token'))) {
-            $this->addFlash('danger', 'Jeton de sécurité invalide, suppression annulée.');
-
-            return $this->redirectToRoute('admin_meuble_index');
-        }
-
-        $nom = $meuble->getNomM();
-        $this->uploader->remove($meuble->getImage());
+        $this->deleteImageFile($meuble->getImage());
         $em->remove($meuble);
         $em->flush();
-        $this->addFlash('success', 'Meuble « ' . $nom . ' » supprimé.');
+        $this->addFlash('success', 'Meuble supprimé.');
 
         return $this->redirectToRoute('admin_meuble_index');
+    }
+
+    private function saveImage($form, Meuble $meuble): void
+    {
+        $file = $form->get('imageFile')->getData();
+        $url = trim((string) $form->get('imageUrl')->getData());
+        $old = $meuble->getImage();
+
+        if ($file !== null) {
+            $name = bin2hex(random_bytes(16)) . '.' . $file->guessExtension();
+            $file->move($this->getParameter('kernel.project_dir') . '/public/uploads/meubles', $name);
+            $meuble->setImage($name);
+        } elseif ($url !== '') {
+            $meuble->setImage($url);
+        } else {
+            return;
+        }
+
+        if ($old !== $meuble->getImage()) {
+            $this->deleteImageFile($old);
+        }
+    }
+
+    private function deleteImageFile(?string $image): void
+    {
+        if ($image === null || !preg_match('/^[a-f0-9]{32}\.[a-z0-9]{2,4}$/', $image)) {
+            return;
+        }
+        $path = $this->getParameter('kernel.project_dir') . '/public/uploads/meubles/' . $image;
+        if (is_file($path)) {
+            unlink($path);
+        }
     }
 }
