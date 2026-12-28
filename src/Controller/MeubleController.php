@@ -38,6 +38,7 @@ class MeubleController extends AbstractController
 
     #[Route('/new', name: 'meuble_new', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
+
     public function add(Request $request, EntityManagerInterface $em, CategoryRepository $categoryRepo): Response
     {
         $meuble = new Meuble();

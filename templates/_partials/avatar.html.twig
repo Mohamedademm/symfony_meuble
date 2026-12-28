@@ -1,0 +1,5 @@
+{% if user.photo %}
+    <img src="{{ asset('uploads/profils/' ~ user.photo) }}" class="{{ class }} rounded-full object-cover" alt="{{ user.nom ?: user.email }}">
+{% else %}
+    <span class="{{ class }} grid place-items-center rounded-full bg-brand text-sm font-bold text-brand-ink" aria-hidden="true">{{ (user.nom ?: user.email)|first|upper }}</span>
+{% endif %}

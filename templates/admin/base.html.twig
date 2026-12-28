@@ -17,13 +17,14 @@
         <a class="nav-link whitespace-nowrap {{ route == 'admin_dashboard' ? 'nav-link-active' }}" href="{{ path('admin_dashboard') }}">📊 Dashboard</a>
         <a class="nav-link whitespace-nowrap {{ route starts with 'admin_meuble' ? 'nav-link-active' }}" href="{{ path('admin_meuble_index') }}">🪑 Meubles</a>
         <a class="nav-link whitespace-nowrap {{ route starts with 'admin_category' ? 'nav-link-active' }}" href="{{ path('admin_category_index') }}">🗂️ Catégories</a>
+        <a class="nav-link whitespace-nowrap {{ route == 'admin_profil' ? 'nav-link-active' }}" href="{{ path('admin_profil') }}">👤 Mon profil</a>
         <a class="nav-link whitespace-nowrap" href="{{ path('app_home') }}">🌐 Voir le site</a>
     </nav>
 </aside>
 
 <div class="min-w-0">
     <header class="flex items-center justify-between gap-3 border-b border-line bg-surface/85 px-4 py-3 backdrop-blur sm:px-8">
-        <p class="text-sm text-muted">Connecté : <strong class="text-ink">{{ app.user.userIdentifier }}</strong></p>
+        <p class="text-sm text-muted">Connecté : <a href="{{ path('admin_profil') }}" class="font-semibold text-ink hover:text-brand">{{ app.user.nom ?: app.user.userIdentifier }}</a></p>
         <div class="flex items-center gap-2">
             {% include '_partials/theme_toggle.html.twig' %}
             <a class="btn-ghost" href="{{ logout_path() }}">Déconnexion</a>

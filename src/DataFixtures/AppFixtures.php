@@ -41,7 +41,7 @@ class AppFixtures extends Fixture
             }
         }
 
-        $admin = (new User())->setEmail('admin@gmail.com')->setRoles(['ROLE_ADMIN']);
+        $admin = (new User())->setEmail('admin@gmail.com')->setNom('Administrateur')->setRoles(['ROLE_ADMIN']);
         $admin->setPassword($this->hasher->hashPassword($admin, 'admin123'));
         $om->persist($admin);
 

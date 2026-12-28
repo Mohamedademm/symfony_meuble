@@ -1,0 +1,25 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Mon profil{% endblock %}
+{% block body %}
+<h1 class="text-3xl font-extrabold">Mon profil</h1>
+<div class="grid gap-6 lg:grid-cols-2">
+    <div class="card p-6 sm:p-8">
+        <h2 class="mb-4 text-xl font-bold">Informations</h2>
+        <div class="mb-4 flex items-center gap-4">
+            {% if app.user.photo %}<img src="{{ asset('uploads/profils/' ~ app.user.photo) }}" alt="Photo de profil" class="h-16 w-16 rounded-full object-cover">{% else %}<div class="grid h-16 w-16 place-items-center rounded-full bg-brand text-2xl font-bold text-brand-ink" aria-hidden="true">{{ (app.user.nom ?: app.user.email)|first|upper }}</div>{% endif %}
+            <p class="text-sm text-muted">Dernière connexion : {{ app.user.derniereConnexion ? app.user.derniereConnexion|date('d/m/Y H:i') : 'jamais' }}</p>
+        </div>
+        {{ form_start(formProfil, {attr: {novalidate: 'novalidate', enctype: 'multipart/form-data'}}) }}
+            {{ form_widget(formProfil) }}
+            <div class="pt-2"><button class="btn-primary">Enregistrer</button></div>
+        {{ form_end(formProfil) }}
+    </div>
+    <div class="card p-6 sm:p-8">
+        <h2 class="mb-4 text-xl font-bold">Changer le mot de passe</h2>
+        {{ form_start(formMdp, {attr: {novalidate: 'novalidate'}}) }}
+            {{ form_widget(formMdp) }}
+            <div class="pt-2"><button class="btn-primary">Changer le mot de passe</button></div>
+        {{ form_end(formMdp) }}
+    </div>
+</div>
+{% endblock %}

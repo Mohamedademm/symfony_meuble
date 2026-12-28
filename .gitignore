@@ -18,3 +18,5 @@
 !/public/uploads/meubles/.gitkeep
 
 /node_modules/
+/public/uploads/profils/*
+!/public/uploads/profils/.gitkeep

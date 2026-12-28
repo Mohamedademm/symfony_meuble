@@ -1,0 +1,35 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Administrateurs{% endblock %}
+{% block body %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-3xl font-extrabold">Administrateurs</h1>
+    <a class="btn-primary" href="{{ path('admin_user_new') }}">+ Nouvel administrateur</a>
+</div>
+<div class="card overflow-x-auto">
+    <table class="w-full min-w-[32rem]">
+        <thead class="border-b border-line"><tr><th class="th">Compte</th><th class="th">E-mail</th><th class="th text-right">Actions</th></tr></thead>
+        <tbody class="divide-y divide-line">
+            {% for u in users %}
+                <tr class="hover:bg-line/30">
+                    <td class="td"><div class="flex items-center gap-3">
+                        {% include '_partials/avatar.html.twig' with {user: u, class: 'h-10 w-10'} %}
+                        <span class="font-semibold">{{ u.nom ?: '—' }}</span>
+                        {% if u == app.user %}<span class="badge">Vous</span>{% endif %}
+                    </div></td>
+                    <td class="td">{{ u.email }}</td>
+                    <td class="td"><div class="flex justify-end gap-2">
+                        {% if u != app.user %}
+                            <form method="post" action="{{ path('admin_user_delete', {id: u.id}) }}" onsubmit="return confirm('Supprimer le compte {{ u.email|e('js') }} ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ u.id) }}">
+                                <button class="btn-danger !py-1.5">Supprimer</button>
+                            </form>
+                        {% else %}
+                            <a class="btn-accent !py-1.5" href="{{ path('admin_profil') }}">Mon profil</a>
+                        {% endif %}
+                    </div></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

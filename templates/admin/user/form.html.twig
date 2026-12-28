@@ -1,0 +1,14 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Nouvel administrateur{% endblock %}
+{% block body %}
+<h1 class="text-3xl font-extrabold">Nouvel administrateur</h1>
+<div class="card max-w-xl p-6 sm:p-8">
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <div class="flex gap-2 pt-2">
+            <button class="btn-primary">Créer le compte</button>
+            <a class="btn-ghost" href="{{ path('admin_user_index') }}">Annuler</a>
+        </div>
+    {{ form_end(form) }}
+</div>
+{% endblock %}
